@@ -1,0 +1,1 @@
+window.TURTLE_SOUP_API_BASE = window.TURTLE_SOUP_API_BASE || "";

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>海龟汤馆｜推理主持人</title>
+    <link rel="stylesheet" href="styles.css?v=20260530-site-polish" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="homeView" class="home-view">
+        <header class="home-hero">
+          <nav class="topbar">
+            <div class="brand">
+              <span class="brand-mark">汤</span>
+              <span data-i18n="siteName">海龟汤馆</span>
+            </div>
+            <div class="top-actions">
+              <span class="mode-pill" data-host-mode data-i18n="ruleHost">规则主持人</span>
+              <select class="language-select" aria-label="切换语言"></select>
+            </div>
+          </nav>
+
+          <div class="home-copy">
+            <div class="home-intro">
+              <p class="eyebrow" data-i18n="homeEyebrow">海龟汤推理游戏</p>
+              <h1 data-i18n="homeTitle">选择类型，进入不同氛围的汤面房间。</h1>
+              <p data-i18n="homeSubtitle">每个类型都有自己的页面风格。选好汤面后，只通过提问来接近真相。</p>
+            </div>
+            <div class="hero-console">
+              <form id="homeSearchForm" class="home-search">
+                <input
+                  id="searchInput"
+                  type="search"
+                  data-i18n-placeholder="searchPlaceholder"
+                  placeholder="搜索汤名、分类或关键词，按 Enter 进入对应类型"
+                />
+              </form>
+              <div class="hero-actions">
+                <button id="dailyButton" class="primary-button" type="button" data-i18n="dailyPick">今日推荐</button>
+                <button id="randomButton" class="secondary-button" type="button" data-i18n="randomPick">随机一题</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="category-section">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" data-i18n="categoryEntryEyebrow">类型入口</p>
+              <h2 data-i18n="categoryEntryTitle">选择你想玩的海龟汤类型</h2>
+            </div>
+          </div>
+          <div id="categoryCards" class="category-grid"></div>
+        </section>
+
+        <section class="library-section">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" data-i18n="playerShelfEyebrow">我的记录</p>
+              <h2 data-i18n="playerShelfTitle">收藏和最近玩过</h2>
+            </div>
+          </div>
+          <div class="shelf-grid">
+            <div class="shelf-panel">
+              <h3 data-i18n="favoritesTitle">收藏</h3>
+              <div id="favoriteList" class="mini-list"></div>
+            </div>
+            <div class="shelf-panel">
+              <h3 data-i18n="recentTitle">最近</h3>
+              <div id="recentList" class="mini-list"></div>
+            </div>
+          </div>
+        </section>
+
+      </section>
+
+      <section id="categoryView" class="category-view" hidden>
+        <header class="category-hero">
+          <nav class="topbar">
+            <button id="homeButton" class="ghost-button" type="button" data-i18n="backHome">返回首页</button>
+            <div class="top-actions">
+              <span id="categoryMeta" class="mode-pill"></span>
+              <select class="language-select" aria-label="切换语言"></select>
+            </div>
+          </nav>
+          <div class="category-copy">
+            <p class="eyebrow" data-i18n="categoryRoom">类型房间</p>
+            <h1 id="categoryTitle"></h1>
+            <p id="categoryDescription"></p>
+          </div>
+        </header>
+
+        <section class="category-content">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" data-i18n="puzzleOptions">可选择汤面</p>
+              <h2 id="categoryListTitle"></h2>
+            </div>
+            <button id="categoryRandomButton" class="secondary-button" type="button" data-i18n="randomInCategory">本类随机</button>
+          </div>
+          <div class="filter-bar">
+            <input id="categorySearchInput" type="search" data-i18n-placeholder="filterPlaceholder" placeholder="在这个类型里搜索" />
+            <select id="difficultyFilter" aria-label="筛选难度"></select>
+            <select id="sortFilter" aria-label="排序">
+              <option value="default" data-i18n="sortDefault">默认排序</option>
+              <option value="title" data-i18n="sortTitle">按标题</option>
+              <option value="difficulty" data-i18n="sortDifficulty">按难度</option>
+            </select>
+            <label class="check-filter">
+              <input id="favoriteOnlyFilter" type="checkbox" />
+              <span data-i18n="favoritesOnly">只看收藏</span>
+            </label>
+          </div>
+          <p id="categoryResultCount" class="result-note"></p>
+          <div id="categoryPuzzleGrid" class="puzzle-grid"></div>
+        </section>
+      </section>
+
+      <section id="gameView" class="game-view" hidden>
+        <aside class="game-side">
+          <div class="brand">
+            <span class="brand-mark">汤</span>
+            <div>
+              <strong data-i18n="siteName">海龟汤馆</strong>
+              <small id="gameRoomLabel">正在推理</small>
+            </div>
+          </div>
+
+          <button id="backButton" class="ghost-button" type="button" data-i18n="backPrevious">返回上一页</button>
+          <button id="resetButton" class="ghost-button" type="button" data-i18n="restart">重新开始</button>
+          <button id="favoriteActiveButton" class="ghost-button" type="button" data-i18n="favoriteAction">收藏</button>
+          <button id="revealButton" class="ghost-button danger-button" type="button" data-i18n="revealAnswer">放弃看汤底</button>
+
+          <section class="case-panel">
+            <p class="eyebrow" data-i18n="fullSurface">完整汤面</p>
+            <p id="fullSurface" class="surface-text"></p>
+          </section>
+
+          <section class="progress-card">
+            <div class="progress-top">
+              <span data-i18n="progress">推理进度</span>
+              <strong id="progressText">0%</strong>
+            </div>
+            <div class="progress-track">
+              <span id="progressBar"></span>
+            </div>
+            <small id="progressNote">通过提问逼近关键事实。</small>
+            <small id="sessionStats" class="session-stats"></small>
+          </section>
+        </aside>
+
+        <section class="chat-panel">
+          <header class="chat-header">
+            <div>
+              <p id="gameTags" class="tag-line"></p>
+              <h1 id="gameTitle"></h1>
+            </div>
+            <div class="chat-actions">
+              <span class="answer-rule" data-i18n="answerRule">只回答：是 / 不是 / 是或不是</span>
+              <select class="language-select" aria-label="切换语言"></select>
+            </div>
+          </header>
+
+          <div id="chatLog" class="chat-log"></div>
+
+          <div class="composer-area">
+            <form id="questionForm" class="question-form">
+              <input
+                id="questionInput"
+                type="text"
+                autocomplete="off"
+                data-i18n-placeholder="questionPlaceholder"
+                placeholder="问一个能用是或不是回答的问题"
+              />
+              <button class="primary-button" type="submit" data-i18n="send">发送</button>
+            </form>
+
+            <section id="solvePanel" class="solve-panel" hidden>
+              <div id="readyHint" class="ready-hint" data-i18n="readyHint">
+                你已经接近关键事实，可以尝试输入完整故事。
+              </div>
+              <form id="solveForm">
+                <textarea
+                  id="solveInput"
+                  data-i18n-placeholder="solvePlaceholder"
+                  placeholder="写出你推理出的完整故事。"
+                ></textarea>
+                <button class="primary-button" type="submit" data-i18n="submitJudge">提交判断</button>
+              </form>
+              <p id="judgeResult" class="judge-result"></p>
+            </section>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <template id="cardTemplate">
+      <article class="puzzle-card">
+        <div class="card-topline">
+          <span class="difficulty"></span>
+          <span class="category-count"></span>
+        </div>
+        <h3></h3>
+        <p></p>
+        <div class="tag-list"></div>
+        <div class="card-actions">
+          <button class="favorite-button secondary-button" type="button" data-favorite-action aria-label="收藏">☆</button>
+          <button class="primary-button" type="button" data-card-action>开始这碗汤</button>
+        </div>
+      </article>
+    </template>
+
+    <template id="categoryTemplate">
+      <button class="category-card" type="button">
+        <strong></strong>
+        <small></small>
+      </button>
+    </template>
+
+    <script src="config.js?v=20260530-site-polish"></script>
+    <script src="script.js?v=20260530-site-polish"></script>
+  </body>
+</html>

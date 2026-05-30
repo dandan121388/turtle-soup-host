@@ -1,0 +1,9 @@
+server.err
+server.log
+server.out.txt
+server.err.txt
+tmp-*.log
+.env
+node_modules/
+.DS_Store
+Thumbs.db
